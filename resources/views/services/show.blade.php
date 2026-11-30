@@ -36,7 +36,7 @@
     <x-page-header :eyebrow="__('site.nav.services')" :title="$service->t('title')" :lead="$service->t('excerpt')">
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="{{ lroute('quote', ['service' => $service->key]) }}" class="btn-accent px-6 py-3">{{ __('site.actions.get_quote') }}</a>
-            <a href="{{ lroute('contact') }}" class="btn border border-white/25 px-6 py-3 text-white hover:bg-white/10">{{ __('site.actions.contact_us') }}</a>
+            <a href="{{ lroute('contact') }}" class="btn border border-white/25 px-6 py-3 text-white hover:bg-surface/10">{{ __('site.actions.contact_us') }}</a>
         </div>
     </x-page-header>
 
@@ -45,9 +45,9 @@
             <div class="lg:col-span-2">
                 @if ($service->image)
                     <img src="{{ upload_url($service->image) }}" alt="{{ $service->t('title') }}" loading="lazy" decoding="async"
-                         class="mb-8 aspect-video w-full rounded-2xl object-cover">
+                         class="mb-8 aspect-video w-full rounded object-cover">
                 @endif
-                <div class="space-y-5 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+                <div class="space-y-5 text-lg leading-relaxed text-fg">
                     @foreach (preg_split('/\R{2,}/', trim((string) $service->t('body'))) as $paragraph)
                         @if (trim($paragraph) !== '')
                             <p>{!! nl2br(e(trim($paragraph))) !!}</p>
@@ -57,10 +57,10 @@
             </div>
             @if ($features = $service->lines('features'))
                 <aside class="card h-fit p-6 lg:sticky lg:top-24">
-                    <h2 class="text-lg font-semibold text-slate-900 dark:text-white">{{ __('services.features') }}</h2>
+                    <h2 class="text-lg font-semibold text-fg">{{ __('services.features') }}</h2>
                     <ul class="mt-5 space-y-3">
                         @foreach ($features as $feature)
-                            <li class="flex gap-2.5 text-sm"><x-icon name="check-circle" class="h-5 w-5 shrink-0 text-green-600 dark:text-green-400" />{{ $feature }}</li>
+                            <li class="flex gap-2.5 text-sm"><x-icon name="check-circle" class="h-5 w-5 shrink-0 text-blue" />{{ $feature }}</li>
                         @endforeach
                     </ul>
                 </aside>
@@ -69,17 +69,17 @@
     </section>
 
     @if ($service->key === 'hosting')
-        <section class="section bg-slate-50 pt-16 dark:bg-slate-900/50">
+        <section class="section bg-bg pt-16">
             <div class="container">
                 <x-section-heading :title="__('services.hosting_plans')" />
                 <div class="mt-10"><x-pricing-table :plans="$plans" /></div>
-                <p class="mt-8 text-center"><a href="{{ lroute('hosting') }}" class="font-semibold text-brand-700 hover:underline dark:text-brand-300">{{ __('services.all_plans') }} →</a></p>
+                <p class="mt-8 text-center"><a href="{{ lroute('hosting') }}" class="font-semibold text-blue hover:underline">{{ __('services.all_plans') }} →</a></p>
             </div>
         </section>
     @endif
 
     @if ($service->key === 'domain')
-        <section class="section bg-slate-50 dark:bg-slate-900/50">
+        <section class="section bg-bg">
             <div class="container max-w-3xl">
                 <x-section-heading :title="__('services.domain_search')" />
                 <div class="mt-8"><x-domain-search /></div>

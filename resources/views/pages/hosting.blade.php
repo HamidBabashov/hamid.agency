@@ -25,15 +25,15 @@
         </div>
     </section>
 
-    <section class="section bg-slate-50 dark:bg-slate-900/50">
+    <section class="section bg-bg">
         <div class="container">
             <x-section-heading :title="__('hosting.included.title')" />
             <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach (__('hosting.included.items') as $item)
                     <div class="card p-6">
-                        <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300"><x-icon :name="$item['icon']" /></span>
-                        <h3 class="mt-4 font-semibold text-slate-900 dark:text-white">{{ $item['title'] }}</h3>
-                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{{ $item['text'] }}</p>
+                        <span class="grid h-11 w-11 place-items-center rounded bg-blue-soft text-blue"><x-icon :name="$item['icon']" /></span>
+                        <h3 class="mt-4 font-semibold text-fg">{{ $item['title'] }}</h3>
+                        <p class="mt-2 text-sm text-muted">{{ $item['text'] }}</p>
                     </div>
                 @endforeach
             </div>

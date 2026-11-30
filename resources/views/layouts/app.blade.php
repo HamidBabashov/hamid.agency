@@ -43,7 +43,8 @@
     @endforeach
     <meta name="twitter:card" content="summary_large_image">
 
-    <meta name="theme-color" content="#050b1a">
+    {{-- theme-color HTML atributudur, CSS dəyişəni oxuya bilmir: --black dəyəri --}}
+    <meta name="theme-color" content="#0f1115">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
@@ -75,8 +76,8 @@
     @include('partials.schema-organization')
     @stack('head')
 </head>
-<body class="flex min-h-screen flex-col bg-white font-sans text-slate-800 antialiased dark:bg-ink dark:text-slate-300">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-950 focus:shadow">{{ __('site.skip_to_content') }}</a>
+<body class="flex min-h-screen flex-col bg-bg font-sans text-fg antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2 focus:text-black focus:shadow">{{ __('site.skip_to_content') }}</a>
 
     @include('partials.header')
 

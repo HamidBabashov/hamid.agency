@@ -336,6 +336,30 @@ php artisan test
 
 ---
 
+## Rəng sistemi
+
+Bütün dizayn üç əsas rəng üzərində qurulub: **MAVİ**, **QARA**, **QIRMIZI**.
+Rənglər yalnız `resources/css/app.css` faylında `:root` CSS dəyişənləri kimi təyin olunub; komponentlərdə heç bir sərt rəng kodu yoxdur.
+
+| Dəyişən | Dəyər | İstifadə |
+|---|---|---|
+| `--blue` | `#0a3d91` | naviqasiya, əsas düymələr, linklər |
+| `--blue-600` | `#1257c4` | hover, link hover, "daha çox" linkləri |
+| `--blue-soft` | `#e8f0fd` | seçilmiş element, məlumat bloku |
+| `--red` | `#d7191f` | vurğu: əsas çağırış düyməsi, xətlər |
+| `--red-dark` | `#b3141a` | qırmızı düymənin hover tonu |
+| `--black` | `#0f1115` | üst zolaq, footer, tünd fonlar |
+| `--black-2` | `#1b1f27` | tünd bloklar |
+| `--bg` / `--surface` | `#f3f5f8` / `#ffffff` | səhifə fonu / kartlar, header |
+| `--text` / `--muted` / `--line` | `#12151b` / `#5d6675` / `#e2e6ed` | mətn / ikinci dərəcəli mətn / xətlər |
+
+- Tailwind-in standart palitrası söndürülüb: yalnız bu tokenlər var (`bg-blue`, `text-red`, `bg-black`, `text-muted`, `border-line`, `bg-blue-soft` ...). Hər sinif `var(--...)`-a çevrilir; şəffaflıq (`bg-red/10`) `color-mix()` ilə hesablanır.
+- Kölgə (`shadow`, `shadow-hover`) və künc radiusu (`rounded` = `--radius`) də dəyişənlərdən gəlir.
+- Qaranlıq rejim `.dark` sinfində eyni dəyişənlərin tünd dəyərləri ilə işləyir.
+- Rəngi dəyişmək üçün yalnız `:root`-dakı dəyəri dəyişib `npm run build` edin.
+
+---
+
 ## 13. Problemlərin həlli
 
 | Problem | Həll |

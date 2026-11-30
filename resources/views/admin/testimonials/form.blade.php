@@ -4,7 +4,7 @@
 @section('content')
     <x-admin.form :item="$item" resource="testimonials" files>
         <x-admin.panel>
-            <p class="text-sm text-slate-500">{{ __('admin.hints.testimonial') }}</p>
+            <p class="text-sm text-muted">{{ __('admin.hints.testimonial') }}</p>
             <div class="grid gap-5 md:grid-cols-4">
                 <x-field name="author_name" :label="__('admin.fields.author_name')" :value="$item->author_name" required maxlength="100" class="md:col-span-2" />
                 <x-field name="company" :label="__('admin.fields.company')" :value="$item->company" maxlength="150" class="md:col-span-2" />

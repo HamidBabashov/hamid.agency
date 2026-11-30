@@ -2,13 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+| ─────────────────────────────────────────────────────────────
+| Rəng sistemi: MAVİ, QARA, QIRMIZI
+| Bütün rənglər yalnız burada təyin olunur; komponentlər var(--...) istifadə edir.
+| ─────────────────────────────────────────────────────────────
+*/
+:root {
+    --blue: #0a3d91;        /* əsas mavi: naviqasiya, əsas düymələr, linklər */
+    --blue-600: #1257c4;    /* mavinin açıq tonu: hover, link hover, "daha çox" linkləri */
+    --blue-soft: #e8f0fd;   /* çox açıq mavi fon: seçilmiş element, məlumat bloku */
+    --red: #d7191f;         /* vurğu rəngi: "Son dəqiqə", əsas çağırış düyməsi, xətlər */
+    --red-dark: #b3141a;    /* qırmızı düymənin hover tonu */
+    --black: #0f1115;       /* qara: üst zolaq, footer, tünd fonlar */
+    --black-2: #1b1f27;     /* qaranın ikinci tonu: tünd bloklar */
+    --bg: #f3f5f8;          /* səhifənin fonu */
+    --surface: #ffffff;     /* kartlar, header, panellər */
+    --text: #12151b;        /* əsas mətn */
+    --muted: #5d6675;       /* ikinci dərəcəli mətn (tarix, qeydlər) */
+    --line: #e2e6ed;        /* sərhədlər, ayırıcı xətlər */
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(15, 17, 21, .08);
+    --shadow-hover: 0 8px 24px rgba(15, 17, 21, .14);
+    color-scheme: light;
+
+    /* Köməkçi dəyişənlər */
+    --white: #ffffff;       /* mavi/qara/qırmızı fon üzərində mətn */
+    --whatsapp: #25d366;    /* WhatsApp brend rəngi (yalnız WhatsApp düyməsi) */
+    --radius-lg: 12px;      /* böyük bloklar (CTA, hero paneli) */
+}
+
+/* Qaranlıq rejim: eyni dəyişənlərin tünd versiyası */
+.dark {
+    --blue: #2f6fd6;
+    --blue-600: #5b93ec;
+    --blue-soft: #16233a;
+    --red: #e3383e;
+    --red-dark: #d7191f;
+    --black: #08090c;
+    --black-2: #161a21;
+    --bg: #0d0f14;
+    --surface: #161a21;
+    --text: #e7eaf0;
+    --muted: #9aa3b2;
+    --line: #2a303b;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .4);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, .5);
+    color-scheme: dark;
+}
+
 @layer base {
     html {
         scroll-behavior: smooth;
         -webkit-tap-highlight-color: transparent;
     }
     body {
-        font-feature-settings: 'cv11', 'ss01';
+        background-color: var(--bg);
+        color: var(--text);
     }
     h1, h2, h3 {
         @apply tracking-tight;
@@ -17,93 +67,107 @@
         display: none !important;
     }
     ::selection {
-        @apply bg-accent-300 text-brand-950;
+        background-color: var(--blue);
+        color: var(--white);
     }
 }
 
 @layer components {
     /* ── Düymələr ── */
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-ink;
+        @apply inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+        --tw-ring-offset-color: var(--surface);
     }
+    /* Əsas düymə — mavi */
     .btn-primary {
-        @apply btn bg-slate-900 text-white shadow-sm hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-lg focus-visible:ring-brand-500 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100;
+        @apply btn bg-blue text-white shadow hover:bg-blue-600 hover:shadow-hover focus-visible:ring-blue;
     }
+    /* Əsas çağırış — qırmızı */
     .btn-accent {
-        @apply btn bg-gradient-to-r from-accent-300 to-accent-400 text-brand-950 shadow-lg shadow-accent-500/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent-500/40 focus-visible:ring-accent-500;
+        @apply btn bg-red text-white shadow hover:bg-red-dark hover:shadow-hover focus-visible:ring-red;
     }
     .btn-outline {
-        @apply btn border border-slate-300 bg-white/60 text-slate-800 backdrop-blur hover:border-slate-400 hover:bg-white focus-visible:ring-brand-500 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10;
+        @apply btn border border-line bg-surface text-fg hover:border-blue hover:text-blue focus-visible:ring-blue;
     }
+    /* Tünd fon üzərində ikinci düymə */
     .btn-glass {
-        @apply btn border border-white/15 bg-white/5 text-white backdrop-blur hover:border-white/30 hover:bg-white/10 focus-visible:ring-white/50;
+        @apply btn border border-white/25 bg-white/5 text-white hover:border-white/50 hover:bg-white/10 focus-visible:ring-white;
     }
     .btn-danger {
-        @apply btn bg-red-600 text-white hover:bg-red-500 focus-visible:ring-red-500;
+        @apply btn bg-red text-white hover:bg-red-dark focus-visible:ring-red;
     }
 
     /* ── Kartlar və sahələr ── */
     .card {
-        @apply rounded-3xl border border-slate-200/80 bg-white shadow-soft dark:border-white/10 dark:bg-white/[.03] dark:shadow-none;
+        @apply rounded border border-line bg-surface shadow;
     }
     .card-hover {
-        @apply transition duration-300 hover:-translate-y-1 hover:border-brand-300/60 hover:shadow-xl hover:shadow-brand-900/5 dark:hover:border-white/20 dark:hover:bg-white/[.05];
+        @apply transition duration-200 hover:-translate-y-0.5 hover:border-blue/40 hover:shadow-hover;
     }
     .glass {
-        @apply border border-white/10 bg-white/[.06] backdrop-blur-xl;
+        @apply border border-white/10 bg-white/5;
     }
     .input {
-        @apply block w-full rounded-xl border-slate-200 bg-slate-50/70 px-4 py-2.5 text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:focus:bg-white/10;
+        @apply block w-full rounded border-line bg-surface px-4 py-2.5 text-fg shadow transition placeholder:text-muted focus:border-blue focus:ring-2 focus:ring-blue/20;
     }
     .label {
-        @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300;
+        @apply mb-1.5 block text-sm font-medium text-fg;
     }
     .field-error {
-        @apply mt-1.5 text-sm text-red-600 dark:text-red-400;
+        @apply mt-1.5 text-sm text-red;
     }
 
     /* ── Bölmələr ── */
     .section {
-        @apply py-16 sm:py-24 lg:py-28;
+        @apply py-16 sm:py-24;
     }
     .section-title {
-        @apply text-3xl font-bold text-slate-900 sm:text-4xl lg:text-5xl dark:text-white;
+        @apply text-3xl font-bold text-fg sm:text-4xl;
     }
     .section-lead {
-        @apply mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400;
+        @apply mt-4 text-lg leading-relaxed text-muted;
     }
+    /* Kiçik başlıq: qırmızı xətt + böyük hərflər */
     .eyebrow {
-        @apply inline-flex items-center gap-2 rounded-full border border-accent-500/30 bg-accent-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-300;
+        @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red;
+    }
+    .eyebrow::before {
+        content: '';
+        @apply h-0.5 w-6 bg-red;
     }
     .text-gradient {
-        @apply bg-gradient-to-r from-accent-200 via-accent-300 to-cyan-200 bg-clip-text text-transparent;
-    }
-    .text-gradient-brand {
-        @apply bg-gradient-to-r from-brand-600 via-brand-500 to-sky-500 bg-clip-text text-transparent dark:from-brand-300 dark:via-sky-300 dark:to-cyan-200;
+        color: var(--red);
     }
     .icon-tile {
-        @apply grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-accent-400 to-brand-600 text-white shadow-lg shadow-accent-500/30;
+        @apply grid h-12 w-12 shrink-0 place-items-center rounded bg-blue text-white;
     }
     .icon-tile-soft {
-        @apply grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 dark:bg-brand-500/10 dark:text-brand-300 dark:ring-brand-500/20;
+        @apply grid h-11 w-11 shrink-0 place-items-center rounded bg-blue-soft text-blue;
     }
 
-    /* Aurora fonu (hero və səhifə başlıqları) */
-    .aurora-blob {
-        @apply pointer-events-none absolute rounded-full opacity-60 blur-3xl;
+    /* Tünd bloklar üçün dekorativ fon (yalnız dəyişənlərlə) */
+    .dark-surface {
+        background-color: var(--black);
+        background-image:
+            radial-gradient(60% 60% at 10% 0%, color-mix(in srgb, var(--blue) 45%, transparent), transparent 70%),
+            radial-gradient(40% 50% at 100% 100%, color-mix(in srgb, var(--red) 18%, transparent), transparent 70%);
     }
     .grid-pattern {
-        background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        background-image: linear-gradient(color-mix(in srgb, var(--white) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--white) 6%, transparent) 1px, transparent 1px);
         background-size: 56px 56px;
         mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
     }
+    /* Qırmızı vurğu xətti (bölmə başlıqları, tünd blokların yuxarısı) */
+    .accent-line {
+        @apply h-1 w-12 rounded-full bg-red;
+    }
 
     .prose-legal h2 {
-        @apply mb-3 mt-10 text-xl font-semibold text-slate-900 dark:text-white;
+        @apply mb-3 mt-10 text-xl font-semibold text-fg;
     }
     .prose-legal p,
     .prose-legal li {
-        @apply leading-relaxed text-slate-700 dark:text-slate-300;
+        @apply leading-relaxed text-fg;
     }
     .prose-legal ul {
         @apply mb-4 list-disc space-y-1 pl-6;
@@ -114,8 +178,8 @@
 @media (prefers-reduced-motion: no-preference) {
     .js [data-reveal] {
         opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+        transform: translateY(16px);
+        transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
         transition-delay: var(--reveal-delay, 0ms);
     }
     .js [data-reveal].is-visible {
