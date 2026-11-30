@@ -8,7 +8,7 @@
         <div class="grid gap-6 lg:grid-cols-2">
             <form method="POST" action="{{ lroute('account.profile.update') }}" class="card space-y-5 p-6 sm:p-8">
                 @csrf @method('PUT')
-                <h2 class="text-lg font-semibold text-slate-900 dark:text-white">{{ __('account.profile.details') }}</h2>
+                <h2 class="text-lg font-semibold text-fg">{{ __('account.profile.details') }}</h2>
                 <x-field name="name" :label="__('site.form.name')" :value="$user->name" required maxlength="100" autocomplete="name" />
                 <x-field name="email" type="email" :label="__('site.form.email')" :value="$user->email" required maxlength="150" autocomplete="email" />
                 <div class="grid gap-5 sm:grid-cols-2">
@@ -21,7 +21,7 @@
 
             <form method="POST" action="{{ lroute('account.password.update') }}" class="card h-fit space-y-5 p-6 sm:p-8">
                 @csrf @method('PUT')
-                <h2 class="text-lg font-semibold text-slate-900 dark:text-white">{{ __('account.profile.password') }}</h2>
+                <h2 class="text-lg font-semibold text-fg">{{ __('account.profile.password') }}</h2>
                 <x-field name="current_password" type="password" :label="__('account.fields.current_password')" required autocomplete="current-password" />
                 <x-field name="password" type="password" :label="__('account.fields.new_password')" required minlength="8" autocomplete="new-password" :hint="__('account.register.password_hint')" />
                 <x-field name="password_confirmation" type="password" :label="__('account.fields.password_confirmation')" required minlength="8" autocomplete="new-password" />

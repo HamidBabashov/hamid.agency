@@ -13,11 +13,11 @@
     <x-admin.table :headers="[__('admin.fields.name'), __('admin.fields.phone'), __('admin.fields.company'), __('admin.fields.orders_count'), __('admin.fields.registered_at')]" :empty="$items->isEmpty()">
         @foreach ($items as $item)
             <tr>
-                <td class="px-4 py-3"><a href="{{ route('admin.customers.show', $item) }}" class="font-medium text-slate-900 hover:text-brand-700 dark:text-white">{{ $item->name }}</a><span class="block text-xs text-slate-500">{{ $item->email }}</span></td>
+                <td class="px-4 py-3"><a href="{{ route('admin.customers.show', $item) }}" class="font-medium text-fg hover:text-blue">{{ $item->name }}</a><span class="block text-xs text-muted">{{ $item->email }}</span></td>
                 <td class="whitespace-nowrap px-4 py-3">{{ $item->phone ?: __('admin.labels.none') }}</td>
                 <td class="px-4 py-3">{{ $item->company ?: __('admin.labels.none') }}</td>
                 <td class="px-4 py-3">{{ $item->orders_count }}</td>
-                <td class="whitespace-nowrap px-4 py-3 text-slate-500">{{ $item->created_at->format('d.m.Y') }}</td>
+                <td class="whitespace-nowrap px-4 py-3 text-muted">{{ $item->created_at->format('d.m.Y') }}</td>
                 <td class="px-4 py-3"><x-admin.row-actions :show="route('admin.customers.show', $item)" /></td>
             </tr>
         @endforeach

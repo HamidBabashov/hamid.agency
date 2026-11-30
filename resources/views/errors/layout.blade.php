@@ -15,11 +15,11 @@
     <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
     @vite(['resources/css/app.css'])
 </head>
-<body class="grid min-h-screen place-items-center bg-white px-4 font-sans text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200">
+<body class="grid min-h-screen place-items-center bg-bg px-4 font-sans text-fg antialiased">
     <main class="text-center">
-        <p class="text-7xl font-extrabold text-brand-950 dark:text-white">{{ $code }}</p>
+        <p class="text-7xl font-extrabold text-blue">{{ $code }}</p>
         <h1 class="mt-4 text-2xl font-bold">{{ __('site.errors.'.$code.'_title') }}</h1>
-        <p class="mt-3 text-slate-600 dark:text-slate-400">{{ __('site.errors.'.$code.'_text') }}</p>
+        <p class="mt-3 text-muted">{{ __('site.errors.'.$code.'_text') }}</p>
         <a href="{{ url('/'.app()->getLocale()) }}" class="btn-primary mt-8">{{ __('site.actions.back_home') }}</a>
     </main>
 </body>
