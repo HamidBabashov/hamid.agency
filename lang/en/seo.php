@@ -14,6 +14,10 @@ return [
         'title' => 'Hosting plans and pricing',
         'description' => 'Hosting plans with SSD storage, free SSL certificates and daily backups. Monthly and yearly billing options.',
     ],
+    'traffic' => [
+        'title' => 'Buy website traffic — targeted by country and device',
+        'description' => 'Real, targeted visitors for your website through Google Ads, Meta, TikTok and native ads. Choose country, device and volume and see the price instantly.',
+    ],
     'domains' => [
         'title' => 'Domain search and pricing',
         'description' => 'Check the availability of .az, .com, .net and .org domains and register them. Domain extension price list.',

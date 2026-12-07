@@ -49,6 +49,69 @@ Alpine.data('domainSearch', (endpoint, initial = '') => ({
     },
 }));
 
+// Trafik sifarişi: canlı qiymət hesablayıcısı.
+// Düstur app/Services/TrafficPricing.php ilə eynidir; yekun qiyməti server hesablayır.
+Alpine.data('trafficOrder', (cfg, initial, labels) => ({
+    cfg,
+    labels,
+    source: initial.source,
+    device: initial.device,
+    countries: initial.countries,
+    visits: initial.visits,
+    duration: initial.duration,
+    countryQuery: '',
+    sending: false,
+
+    get price() {
+        const base = Number(this.cfg.sources[this.source] || 0);
+        const deviceFactor = Number(this.cfg.devices[this.device] || 1);
+        const tierFactor = this.countries.length
+            ? Math.max(...this.countries.map((c) => Number(this.cfg.tiers[this.cfg.countries[c] || 'worldwide'] || 1)))
+            : 1;
+        const visits = Number(this.visits) || 0;
+        const rate = this.round(base * deviceFactor * tierFactor);
+        const subtotal = this.round((rate * visits) / 1000);
+        let discount = 0;
+        Object.entries(this.cfg.discounts).forEach(([threshold, percent]) => {
+            if (visits >= Number(threshold)) discount = Math.max(discount, Number(percent));
+        });
+        const total = this.round((subtotal * (100 - discount)) / 100);
+        return { rate, subtotal, discount, total };
+    },
+    get perDay() {
+        return Math.round((Number(this.visits) || 0) / (Number(this.duration) || 1));
+    },
+
+    round(n) {
+        return Math.round(n * 100) / 100;
+    },
+    // Serverdəki money() / number_format ilə eyni: "50 000", "585.00 ₼"
+    fmt(n) {
+        return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    },
+    money(n) {
+        const [int, dec] = (Number(n) || 0).toFixed(2).split('.');
+        return this.fmt(int) + '.' + dec + ' ' + this.cfg.currency;
+    },
+    clampVisits() {
+        const { min, max, step } = this.cfg.visits;
+        const v = Math.round((Number(this.visits) || min) / step) * step;
+        this.visits = Math.min(max, Math.max(min, v));
+    },
+    matchesCountry(code, name) {
+        const q = this.countryQuery.trim().toLocaleLowerCase();
+        return !q || name.toLocaleLowerCase().includes(q) || code.toLowerCase().includes(q);
+    },
+    // "Bütün dünya" digər ölkələrlə birlikdə seçilə bilməz
+    normalizeCountries(changed) {
+        if (changed === 'WW' && this.countries.includes('WW')) {
+            this.countries = ['WW'];
+        } else if (changed !== 'WW') {
+            this.countries = this.countries.filter((c) => c !== 'WW');
+        }
+    },
+}));
+
 // Scroll zamanı görünmə: [data-reveal] elementləri ekrana girəndə .is-visible alır
 function initReveal() {
     window.__revealReady = true;

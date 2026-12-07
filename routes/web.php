@@ -40,6 +40,11 @@ foreach (config('agency.locales') as $locale) {
 
             Route::get($seg('hosting'), [Site\HostingController::class, 'index'])->name('hosting');
 
+            Route::get($seg('traffic'), [Site\TrafficController::class, 'index'])->name('traffic');
+            Route::post($seg('traffic'), [Site\TrafficController::class, 'store'])
+                ->middleware(['throttle:forms', 'spam'])
+                ->name('traffic.store');
+
             Route::get($seg('domains'), [Site\DomainController::class, 'index'])->name('domains');
             Route::get($seg('domains').'/check', [Site\DomainController::class, 'check'])
                 ->middleware('throttle:domain-check')

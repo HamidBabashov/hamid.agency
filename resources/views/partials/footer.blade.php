@@ -30,6 +30,7 @@
                     <li><a href="{{ $service->url() }}" class="transition hover:text-white">{{ $service->t('title') }}</a></li>
                 @endforeach
                 <li><a href="{{ lroute('hosting') }}" class="transition hover:text-white">{{ __('services.hosting_plans') }}</a></li>
+                <li><a href="{{ lroute('traffic') }}" class="transition hover:text-white">{{ __('site.nav.traffic') }}</a></li>
             </ul>
         </div>
 

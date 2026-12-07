@@ -16,7 +16,7 @@ class SitemapController extends Controller
             $locales = config('agency.locales');
             $entries = [];
 
-            foreach (['home', 'services.index', 'hosting', 'domains', 'portfolio', 'about', 'contact', 'quote', 'privacy', 'terms'] as $name) {
+            foreach (['home', 'services.index', 'hosting', 'traffic', 'domains', 'portfolio', 'about', 'contact', 'quote', 'privacy', 'terms'] as $name) {
                 $entries[] = collect($locales)->mapWithKeys(fn ($l) => [$l => lroute($name, [], $l)])->all();
             }
 

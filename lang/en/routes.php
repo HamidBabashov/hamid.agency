@@ -4,6 +4,7 @@
 return [
     'services' => 'services',
     'hosting' => 'hosting',
+    'traffic' => 'website-traffic',
     'domains' => 'domains',
     'portfolio' => 'portfolio',
     'about' => 'about-us',

@@ -2,6 +2,7 @@
     $nav = [
         ['route' => 'hosting', 'label' => __('site.nav.hosting')],
         ['route' => 'domains', 'label' => __('site.nav.domains')],
+        ['route' => 'traffic', 'label' => __('site.nav.traffic')],
         ['route' => 'portfolio', 'label' => __('site.nav.portfolio')],
         ['route' => 'about', 'label' => __('site.nav.about')],
         ['route' => 'contact', 'label' => __('site.nav.contact')],

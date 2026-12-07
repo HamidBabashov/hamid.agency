@@ -34,6 +34,15 @@ return [
         'message_placeholder' => 'More about your project, reference sites, special requests...',
         'hosting_plan_name' => 'Plan',
         'price' => 'Estimated price',
+        'website_url' => 'Website URL',
+        'traffic_source' => 'Traffic source',
+        'countries' => 'Countries',
+        'device' => 'Device',
+        'visits' => 'Visits',
+        'duration_days' => 'Duration',
+        'start_date' => 'Start date',
+        'keywords' => 'Interests / keywords',
+        'discount' => 'Discount',
     ],
     'options' => [
         'web_type' => [
@@ -87,6 +96,18 @@ return [
         'domain_action' => [
             'register' => 'New registration',
             'transfer' => 'Transfer',
+        ],
+        'traffic_source' => [
+            'google_ads' => 'Google Ads (search and display)',
+            'meta' => 'Facebook and Instagram',
+            'tiktok' => 'TikTok',
+            'native' => 'Native ad networks',
+            'mixed' => 'Mixed (optimal split)',
+        ],
+        'device' => [
+            'all' => 'All devices',
+            'mobile' => 'Mobile only',
+            'desktop' => 'Desktop only',
         ],
     ],
     'years' => ':count yr',

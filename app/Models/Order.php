@@ -22,7 +22,14 @@ class Order extends Model
         'deadline' => 'deadline',
         'billing_cycle' => 'billing_cycle',
         'domain_action' => 'domain_action',
+        'traffic_source' => 'traffic_source',
+        'device' => 'device',
     ];
+
+    public const TRAFFIC = 'traffic';
+
+    /** Bütün sifariş növləri: Service::KEYS + ayrıca bölmələr */
+    public const SERVICE_TYPES = [...Service::KEYS, self::TRAFFIC];
 
     protected $guarded = ['id'];
 
@@ -50,6 +57,9 @@ class Order extends Model
             $display = match (true) {
                 isset(self::OPTION_GROUPS[$key]) => __('quote.options.'.self::OPTION_GROUPS[$key].'.'.$value),
                 $key === 'domain_years' => __('quote.years', ['count' => $value]),
+                $key === 'countries' => collect((array) $value)->map(fn ($code) => __('traffic.countries.'.$code))->implode(', '),
+                $key === 'visits' => number_format((int) $value, 0, '.', ' '),
+                $key === 'duration_days' => __('traffic.days', ['count' => $value]),
                 default => (string) $value,
             };
 

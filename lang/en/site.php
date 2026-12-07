@@ -10,6 +10,7 @@ return [
         'services' => 'Services',
         'all_services' => 'All services',
         'hosting' => 'Hosting',
+        'traffic' => 'Website traffic',
         'domains' => 'Domains',
         'portfolio' => 'Portfolio',
         'about' => 'About us',
@@ -65,6 +66,7 @@ return [
         'mobile_app' => 'Mobile app',
         'hosting' => 'Hosting',
         'domain' => 'Domain',
+        'traffic' => 'Website traffic',
         'other' => 'Other',
     ],
 
