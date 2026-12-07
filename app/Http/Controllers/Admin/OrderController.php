@@ -51,6 +51,34 @@ class OrderController extends Controller
         return back()->with('success', __('admin.flash.updated'));
     }
 
+    /** Trafik sifarişi: çatdırılmış ziyarət sayını yenilə (müştəri linkdə görür) */
+    public function progress(Request $request, Order $order): RedirectResponse
+    {
+        abort_unless($order->isTraffic(), 404);
+
+        $data = $request->validate([
+            'delivered' => ['required', 'integer', 'min:0', 'max:100000000'],
+        ], [], __('admin.fields'));
+
+        $order->delivered = (int) $data['delivered'];
+
+        // Sifariş tam çatdırıldıqda status avtomatik "Tamamlandı" olur
+        $completed = $order->progress()['total'] > 0
+            && $order->delivered >= $order->progress()['total']
+            && $order->status !== Order::STATUS_COMPLETED;
+        if ($completed) {
+            $order->status = Order::STATUS_COMPLETED;
+        }
+
+        $order->save();
+
+        if ($completed && $request->boolean('notify_customer')) {
+            Notifier::customer($order->email, new OrderStatusChanged($order), $order->locale);
+        }
+
+        return back()->with('success', $completed ? __('admin.traffic.progress_completed') : __('admin.flash.updated'));
+    }
+
     public function destroy(Order $order): RedirectResponse
     {
         $order->delete();

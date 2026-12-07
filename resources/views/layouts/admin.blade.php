@@ -11,6 +11,7 @@
         __('admin.nav.sales') => [
             ['route' => 'admin.hosting-plans.index', 'match' => 'admin.hosting-plans.*', 'icon' => 'server', 'label' => __('admin.nav.hosting_plans')],
             ['route' => 'admin.domain-extensions.index', 'match' => 'admin.domain-extensions.*', 'icon' => 'globe', 'label' => __('admin.nav.domain_extensions')],
+            ['route' => 'admin.traffic-settings.edit', 'match' => 'admin.traffic-settings.*', 'icon' => 'chart', 'label' => __('admin.nav.traffic_settings')],
         ],
         __('admin.nav.content') => [
             ['route' => 'admin.services.index', 'match' => 'admin.services.*', 'icon' => 'layers', 'label' => __('admin.nav.services')],

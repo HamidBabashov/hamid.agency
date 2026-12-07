@@ -44,6 +44,30 @@
         </div>
 
         <div class="space-y-6">
+            @if ($item->isTraffic())
+                <x-admin.panel :title="__('admin.traffic.progress_title')">
+                    <x-traffic-progress :order="$item" />
+                    <form method="POST" action="{{ route('admin.orders.progress', $item) }}" class="space-y-4">
+                        @csrf @method('PUT')
+                        <x-field name="delivered" type="number" min="0" step="1" :label="__('admin.fields.delivered')" :value="$item->delivered ?? 0" required
+                                 :hint="__('admin.traffic.delivered_hint', ['total' => number_format($item->progress()['total'], 0, '.', ' ')])" />
+                        <x-admin.checkbox name="notify_customer" :label="__('admin.traffic.notify_on_complete')" :checked="true" />
+                        <button class="btn-primary w-full">{{ __('admin.traffic.update_progress') }}</button>
+                    </form>
+                    <div x-data="{ copied: false }">
+                        <p class="label">{{ __('admin.traffic.customer_link') }}</p>
+                        <div class="flex gap-2">
+                            <input type="text" readonly value="{{ $item->trackingUrl() }}" class="input font-mono text-xs" @focus="$el.select()" aria-label="{{ __('admin.traffic.customer_link') }}">
+                            <button type="button" class="btn-outline shrink-0 px-3" @click="navigator.clipboard.writeText(@js($item->trackingUrl())).then(() => { copied = true; setTimeout(() => copied = false, 2000) })">
+                                <span x-text="copied ? '✓' : @js(__('traffic.track.copy'))">{{ __('traffic.track.copy') }}</span>
+                            </button>
+                        </div>
+                        <a href="{{ $item->trackingUrl() }}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1 text-sm font-medium text-blue hover:underline">
+                            {{ __('admin.actions.view') }} <x-icon name="external-link" class="h-4 w-4" />
+                        </a>
+                    </div>
+                </x-admin.panel>
+            @endif
             <x-admin.panel :title="__('admin.headings.status_update')">
                 <form method="POST" action="{{ route('admin.orders.update', $item) }}" class="space-y-4">
                     @csrf @method('PUT')

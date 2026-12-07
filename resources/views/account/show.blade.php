@@ -27,6 +27,12 @@
                             </li>
                         @endforeach
                     </ol>
+                    @if ($order->isTraffic())
+                        <x-traffic-progress :order="$order" class="mt-8 border-t border-line pt-6" />
+                        <a href="{{ $order->trackingUrl(app()->getLocale()) }}" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue hover:underline">
+                            {{ __('traffic.track.open_link') }} <x-icon name="arrow-right" class="h-4 w-4" />
+                        </a>
+                    @endif
                     <p class="mt-6 rounded bg-bg p-4 text-sm text-muted">{{ __('account.status_hints.'.$order->status) }}</p>
                 </div>
 

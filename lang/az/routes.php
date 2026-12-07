@@ -5,6 +5,7 @@ return [
     'services' => 'xidmetler',
     'hosting' => 'hosting',
     'traffic' => 'sayt-trafiki',
+    'track' => 'sifaris',
     'domains' => 'domenler',
     'portfolio' => 'portfolio',
     'about' => 'haqqimizda',
