@@ -68,7 +68,21 @@ return [
 
     'accept_terms' => 'I confirm my website has no illegal, adult, gambling or misleading content. Orders for such websites are not accepted.',
     'submit' => 'Send order',
-    'success' => 'Thank you! Your traffic order has been received (No. :number). We will contact you shortly to confirm the campaign.',
+    'success' => 'Thank you! Your traffic order has been received (No. :number). We will contact you shortly to confirm the campaign. Keep this page link — you can follow the progress here.',
+
+    'track' => [
+        'title' => 'Traffic order No. :number',
+        'progress' => 'Progress',
+        'remaining' => 'Remaining: :count visits',
+        'done' => 'All visits delivered',
+        'updated' => 'Updated: :date',
+        'link_title' => 'Your order link',
+        'link_text' => 'Keep this link — you can follow your order progress here at any time. Do not share it with others.',
+        'copy' => 'Copy',
+        'copied' => 'Copied',
+        'open_link' => 'Open order link',
+        'mail_button' => 'View order progress',
+    ],
 
     'features' => [
         'title' => 'How it works',

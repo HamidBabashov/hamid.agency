@@ -68,7 +68,21 @@ return [
 
     'accept_terms' => 'Saytımın qanunsuz, yetkinlər üçün, qumar və ya aldadıcı məzmun daşımadığını təsdiq edirəm. Belə saytlar üçün sifarişlər qəbul edilmir.',
     'submit' => 'Sifarişi göndər',
-    'success' => 'Təşəkkür edirik! Trafik sifarişiniz qəbul edildi (№ :number). Kampaniyanı təsdiqləmək üçün tezliklə sizinlə əlaqə saxlayacağıq.',
+    'success' => 'Təşəkkür edirik! Trafik sifarişiniz qəbul edildi (№ :number). Kampaniyanı təsdiqləmək üçün tezliklə sizinlə əlaqə saxlayacağıq. Bu səhifənin linkini saxlayın — gedişatı buradan izləyə bilərsiniz.',
+
+    'track' => [
+        'title' => 'Trafik sifarişi №:number',
+        'progress' => 'Gedişat',
+        'remaining' => 'Qalıb: :count ziyarət',
+        'done' => 'Bütün ziyarətlər çatdırılıb',
+        'updated' => 'Yenilənib: :date',
+        'link_title' => 'Sifariş linkiniz',
+        'link_text' => 'Bu linki saxlayın — sifarişinizin gedişatını istənilən vaxt buradan izləyə bilərsiniz. Linki başqaları ilə paylaşmayın.',
+        'copy' => 'Kopyala',
+        'copied' => 'Kopyalandı',
+        'open_link' => 'Sifariş linkini aç',
+        'mail_button' => 'Sifarişin gedişatına bax',
+    ],
 
     'features' => [
         'title' => 'Necə işləyir',

@@ -5,7 +5,15 @@
 
 {{ __('account.status_hints.'.$order->status) }}
 
-@if ($order->user_id)
+@if ($progress = $order->progress())
+**{{ __('traffic.track.progress') }}:** {{ number_format($progress['done'], 0, '.', ' ') }} / {{ number_format($progress['total'], 0, '.', ' ') }} {{ __('traffic.visits_unit') }} ({{ $progress['percent'] }}%)
+@endif
+
+@if ($order->trackingUrl())
+<x-mail::button :url="$order->trackingUrl()">
+{{ __('traffic.track.mail_button') }}
+</x-mail::button>
+@elseif ($order->user_id)
 <x-mail::button :url="lroute('account.orders.show', ['order' => $order->id], $order->locale)">
 {{ __('account.mail.view_order') }}
 </x-mail::button>

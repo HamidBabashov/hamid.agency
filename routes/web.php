@@ -44,6 +44,10 @@ foreach (config('agency.locales') as $locale) {
             Route::post($seg('traffic'), [Site\TrafficController::class, 'store'])
                 ->middleware(['throttle:forms', 'spam'])
                 ->name('traffic.store');
+            Route::get($seg('traffic').'/'.$seg('track').'/{token}', [Site\TrafficController::class, 'track'])
+                ->where('token', '[A-Za-z0-9]{40}')
+                ->middleware('throttle:60,1')
+                ->name('traffic.track');
 
             Route::get($seg('domains'), [Site\DomainController::class, 'index'])->name('domains');
             Route::get($seg('domains').'/check', [Site\DomainController::class, 'check'])
@@ -122,6 +126,10 @@ Route::prefix('admin')->name('admin.')->middleware('locale:az')->group(function 
         Route::resource('testimonials', Admin\TestimonialController::class)->except('show');
 
         Route::resource('orders', Admin\OrderController::class)->only(['index', 'show', 'update', 'destroy']);
+        Route::put('orders/{order}/progress', [Admin\OrderController::class, 'progress'])->name('orders.progress');
+        Route::get('traffic-settings', [Admin\TrafficSettingsController::class, 'edit'])->name('traffic-settings.edit');
+        Route::put('traffic-settings', [Admin\TrafficSettingsController::class, 'update'])->name('traffic-settings.update');
+        Route::delete('traffic-settings', [Admin\TrafficSettingsController::class, 'reset'])->name('traffic-settings.reset');
         Route::resource('messages', Admin\MessageController::class)->only(['index', 'show', 'update', 'destroy']);
         Route::resource('customers', Admin\CustomerController::class)->only(['index', 'show']);
     });

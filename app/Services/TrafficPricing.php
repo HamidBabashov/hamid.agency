@@ -2,8 +2,10 @@
 
 namespace App\Services;
 
+use App\Support\TrafficSettings;
+
 /**
- * Trafik sifarişinin qiymətini hesablayır (config/traffic.php).
+ * Trafik sifarişinin qiymətini hesablayır (TrafficSettings: config/traffic.php + admin panel).
  * Eyni düstur resources/js/app.js-dəki "trafficOrder" komponentində də var.
  */
 class TrafficPricing
@@ -14,7 +16,7 @@ class TrafficPricing
      */
     public function quote(string $source, string $device, array $countries, int $visits): array
     {
-        $config = config('traffic');
+        $config = TrafficSettings::all();
 
         $base = (float) ($config['sources'][$source] ?? 0);
         $deviceFactor = (float) ($config['devices'][$device] ?? 1);
@@ -33,7 +35,7 @@ class TrafficPricing
     public function discountFor(int $visits): int
     {
         $discount = 0;
-        foreach (config('traffic.discounts', []) as $threshold => $percent) {
+        foreach (TrafficSettings::all()['discounts'] as $threshold => $percent) {
             if ($visits >= (int) $threshold) {
                 $discount = max($discount, (int) $percent);
             }

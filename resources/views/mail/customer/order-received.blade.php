@@ -13,7 +13,11 @@
 </x-mail::table>
 @endif
 
-@if ($order->user_id)
+@if ($order->trackingUrl())
+<x-mail::button :url="$order->trackingUrl()">
+{{ __('traffic.track.mail_button') }}
+</x-mail::button>
+@elseif ($order->user_id)
 <x-mail::button :url="lroute('account.orders.show', ['order' => $order->id], $order->locale)">
 {{ __('account.mail.view_order') }}
 </x-mail::button>

@@ -8,6 +8,7 @@ use App\Mail\NewOrder;
 use App\Mail\OrderReceived;
 use App\Models\Order;
 use App\Support\Notifier;
+use App\Support\TrafficSettings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\App;
 use Illuminate\View\View;
@@ -16,7 +17,15 @@ class TrafficController extends Controller
 {
     public function index(): View
     {
-        return view('pages.traffic', ['config' => config('traffic')]);
+        return view('pages.traffic', ['config' => TrafficSettings::all()]);
+    }
+
+    /** Müştərinin sifariş linki: gedişat (məs. 900 / 1 000 ziyarət) */
+    public function track(string $token): View
+    {
+        $order = Order::where('service_type', Order::TRAFFIC)->where('tracking_token', $token)->firstOrFail();
+
+        return view('pages.traffic-track', ['order' => $order, 'progress' => $order->progress()]);
     }
 
     public function store(TrafficOrderRequest $request): RedirectResponse
@@ -43,6 +52,7 @@ class TrafficController extends Controller
             return redirect(lroute('account.orders.show', ['order' => $order->id]))->with('success', $message);
         }
 
-        return redirect(lroute('traffic'))->with('success', $message);
+        // Qonaq müştəri birbaşa sifariş linkinə yönləndirilir — linki saxlaya bilər
+        return redirect($order->trackingUrl())->with('success', $message);
     }
 }

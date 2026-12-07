@@ -20,7 +20,7 @@
         $initial = [
             'source' => old('traffic_source', 'google_ads'),
             'device' => old('device', 'all'),
-            'countries' => array_values((array) old('countries', ['AZ'])),
+            'countries' => array_values(array_intersect((array) old('countries', ['AZ']), array_keys($config['countries']))),
             'visits' => (int) old('visits', $visits['default']),
             'duration' => (int) old('duration_days', $config['default_duration']),
         ];

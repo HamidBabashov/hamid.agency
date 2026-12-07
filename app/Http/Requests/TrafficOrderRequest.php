@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Services\TrafficPricing;
+use App\Support\TrafficSettings;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -18,7 +19,7 @@ class TrafficOrderRequest extends FormRequest
 
     public function rules(): array
     {
-        $c = config('traffic');
+        $c = TrafficSettings::all();
 
         return [
             'website_url' => ['required', 'string', 'max:255', 'url:http,https'],
