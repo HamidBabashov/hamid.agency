@@ -34,6 +34,15 @@ return [
         'message_placeholder' => 'Layihəniz barədə əlavə məlumat, nümunə saytlar, xüsusi istəklər...',
         'hosting_plan_name' => 'Paket',
         'price' => 'Təxmini qiymət',
+        'website_url' => 'Sayt ünvanı',
+        'traffic_source' => 'Trafik mənbəyi',
+        'countries' => 'Ölkələr',
+        'device' => 'Cihaz',
+        'visits' => 'Ziyarət sayı',
+        'duration_days' => 'Müddət',
+        'start_date' => 'Başlama tarixi',
+        'keywords' => 'Maraqlar / açar sözlər',
+        'discount' => 'Endirim',
     ],
     'options' => [
         'web_type' => [
@@ -87,6 +96,18 @@ return [
         'domain_action' => [
             'register' => 'Yeni qeydiyyat',
             'transfer' => 'Transfer',
+        ],
+        'traffic_source' => [
+            'google_ads' => 'Google Ads (axtarış və display)',
+            'meta' => 'Facebook və Instagram',
+            'tiktok' => 'TikTok',
+            'native' => 'Native reklam şəbəkələri',
+            'mixed' => 'Qarışıq (optimal bölgü)',
+        ],
+        'device' => [
+            'all' => 'Bütün cihazlar',
+            'mobile' => 'Yalnız mobil',
+            'desktop' => 'Yalnız kompüter',
         ],
     ],
     'years' => ':count il',

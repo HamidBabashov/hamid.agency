@@ -10,6 +10,7 @@ return [
         'services' => 'Xidmətlər',
         'all_services' => 'Bütün xidmətlər',
         'hosting' => 'Hosting',
+        'traffic' => 'Sayt trafiki',
         'domains' => 'Domenlər',
         'portfolio' => 'Portfolio',
         'about' => 'Haqqımızda',
@@ -65,6 +66,7 @@ return [
         'mobile_app' => 'Mobil tətbiq',
         'hosting' => 'Hosting',
         'domain' => 'Domen',
+        'traffic' => 'Sayt trafiki',
         'other' => 'Digər',
     ],
 

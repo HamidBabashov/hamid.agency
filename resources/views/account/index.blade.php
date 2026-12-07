@@ -4,7 +4,7 @@
 @section('robots', 'noindex, nofollow')
 
 @section('content')
-    @php $icons = ['web_design' => 'monitor', 'mobile_app' => 'smartphone', 'hosting' => 'server', 'domain' => 'globe']; @endphp
+    @php $icons = ['web_design' => 'monitor', 'mobile_app' => 'smartphone', 'hosting' => 'server', 'domain' => 'globe', 'traffic' => 'chart']; @endphp
     <x-account-shell :title="__('account.dashboard.welcome', ['name' => auth()->user()->name])" :lead="__('account.dashboard.lead')">
         <div class="grid gap-4 sm:grid-cols-4">
             <div class="card p-5">

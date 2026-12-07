@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\OrderStatusChanged;
 use App\Models\Order;
-use App\Models\Service;
 use App\Support\Notifier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,7 +17,7 @@ class OrderController extends Controller
     {
         $items = Order::query()
             ->status($request->query('status'))
-            ->when(in_array($request->query('service'), Service::KEYS, true), fn ($q) => $q->where('service_type', $request->query('service')))
+            ->when(in_array($request->query('service'), Order::SERVICE_TYPES, true), fn ($q) => $q->where('service_type', $request->query('service')))
             ->when($request->filled('q'), function ($q) use ($request) {
                 $term = '%'.$request->query('q').'%';
                 $q->where(fn ($w) => $w->where('name', 'like', $term)->orWhere('email', 'like', $term)->orWhere('phone', 'like', $term));

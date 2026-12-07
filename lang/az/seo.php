@@ -14,6 +14,10 @@ return [
         'title' => 'Hosting paketləri və qiymətləri',
         'description' => 'SSD diskli, pulsuz SSL sertifikatlı və gündəlik ehtiyat nüsxəli hosting paketləri. Aylıq və illik ödəniş seçimləri.',
     ],
+    'traffic' => [
+        'title' => 'Sayt trafiki sifariş et — ölkə və cihaza görə hədəfləmə',
+        'description' => 'Google Ads, Meta, TikTok və native reklam vasitəsilə saytınıza real, hədəflənmiş ziyarətçilər. Ölkə, cihaz və həcmi seçin, qiyməti dərhal görün.',
+    ],
     'domains' => [
         'title' => 'Domen axtarışı və qiymətləri',
         'description' => '.az, .com, .net, .org domenlərinin mövcudluğunu yoxlayın və qeydiyyatdan keçirin. Domen uzantılarının qiymət cədvəli.',

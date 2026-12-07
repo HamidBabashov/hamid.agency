@@ -12,7 +12,7 @@
     @if ($withService ?? false)
         <select name="service" class="input w-auto" aria-label="{{ __('admin.fields.service_type') }}">
             <option value="">{{ __('admin.filters.all_services') }}</option>
-            @foreach (\App\Models\Service::KEYS as $key)
+            @foreach (\App\Models\Order::SERVICE_TYPES as $key)
                 <option value="{{ $key }}" @selected(request('service') === $key)>{{ __('site.service_types.'.$key) }}</option>
             @endforeach
         </select>

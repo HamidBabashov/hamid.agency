@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Http\Requests\QuoteRequest;
 use App\Models\Order;
-use App\Models\Service;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
@@ -80,7 +79,7 @@ class TranslationCompletenessTest extends TestCase
             }
         }
 
-        foreach ([...Service::KEYS, 'other'] as $key) {
+        foreach ([...Order::SERVICE_TYPES, 'other'] as $key) {
             foreach (config('agency.locales') as $locale) {
                 $this->assertTrue(trans()->has("site.service_types.{$key}", $locale, false));
             }
